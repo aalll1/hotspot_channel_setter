@@ -44,7 +44,7 @@ class SettingsService {
     for (final mode in AccessMode.values) {
       if (mode.name == savedMode) return mode;
     }
-    return AccessMode.root;
+    return AccessMode.shizuku;
   }
 
   Future<void> savePersistChannel(bool persist) async {
