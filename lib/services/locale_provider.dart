@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocaleProvider with ChangeNotifier {
-  Locale? _locale;
+  Locale? _locale = const Locale('zh');
   static const String _keyLocale = 'app_locale';
 
   Locale? get locale => _locale;
@@ -19,10 +19,7 @@ class LocaleProvider with ChangeNotifier {
   }
 
   Locale _defaultLocale() {
-    final systemLocale = WidgetsBinding.instance.platformDispatcher.locale;
-    return systemLocale.languageCode == 'ru'
-        ? const Locale('ru')
-        : const Locale('en');
+    return const Locale('zh');
   }
 
   Future<void> setLocale(Locale locale) async {
