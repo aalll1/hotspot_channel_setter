@@ -37,7 +37,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final S = AppLocalizations.of(context)!;
     final localeProvider = context.watch<LocaleProvider>();
-    final languageCode = localeProvider.locale?.languageCode ?? 'en';
+    final languageCode = localeProvider.locale?.languageCode ?? 'zh';
 
     return Scaffold(
       appBar: AppBar(
@@ -80,6 +80,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _segments(
             SegmentedButton<String>(
               segments: const [
+                ButtonSegment(value: 'zh', label: Text('简体中文')),
                 ButtonSegment(value: 'en', label: Text('English')),
                 ButtonSegment(value: 'ru', label: Text('Русский')),
               ],
