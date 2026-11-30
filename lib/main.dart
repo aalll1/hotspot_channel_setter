@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       child: Consumer<LocaleProvider>(
         builder: (context, provider, child) {
           return MaterialApp(
-            title: 'WiFi Channel Setter',
+            onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,
             locale: provider.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
