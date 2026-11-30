@@ -167,5 +167,19 @@
     }
   },
   "currentChannelAuto": "当前信道：自动",
-  "refreshTooltip": "刷新"
+  "refreshTooltip": "刷新",
+  "chinaMode": "中国大陆合规信道筛选",
+  "chinaModeHint": "仅显示大陆频段内系统报告支持的热点信道。36–64仅限室内；DFS须正常运行。",
+  "noConfirmedChannels": "没有已确认的信道。",
+  "storedUnknown": "已保存信道：无法读取",
+  "storedPrefix": "已保存信道",
+  "autoValue": "自动",
+  "runtimePrefix": "实际运行信道（系统报告）",
+  "runtimeUnknown": "未检测到实际频率：热点可能未开启，或系统不提供数据。",
+  "runtimeMatch": "已校验：实际信道与所选一致",
+  "runtimeMismatch": "实际信道与所选不一致",
+  "storedUnverified": "配置已保存，尚未验证实际运行信道。",
+  "verify": "校验实际信道",
+  "checking": "正在校验…",
+  "verifyHint": "应用后重新开启热点，再点击校验。无法启动时，在设置中恢复自动信道。"
 }

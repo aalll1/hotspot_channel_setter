@@ -1,89 +1,185 @@
 {
-    "@@locale": "ru",
-    "appName": "Настройка канала",
-    "errorOccurred": "Произошла ошибка",
-    "tryAgain": "Повторить",
-    "band2_4GHz": "2.4 ГГц",
-    "band5GHz": "5 ГГц",
-    "selectChannelHint": "Выберите канал",
-    "availableChannelsLabel": "Доступные каналы",
-    "channelDropdownItem": "Канал {channelNumber} ({frequency} МГц)",
-    "@channelDropdownItem": { "placeholders": { "channelNumber": { "type": "int" }, "frequency": { "type": "int" } } },
-    "showAllChannelsTitle": "Показать все каналы",
-    "showAllChannelsSubtitle": "Включая DFS и отключённые",
-    "applyButton": "Применить",
-    "applyingButton": "Применение…",
-    "applySuccessPersistent": "Канал {channelNumber} ({frequency} МГц) сохранён и будет использоваться после перезагрузки.",
-    "@applySuccessPersistent": { "placeholders": { "channelNumber": { "type": "int" }, "frequency": { "type": "int" } } },
-    "applySuccessSession": "Канал {channelNumber} ({frequency} МГц) применён до перезагрузки.",
-    "@applySuccessSession": { "placeholders": { "channelNumber": { "type": "int" }, "frequency": { "type": "int" } } },
-    "applyFormatPersist": "Сохранять канал после перезагрузки",
-    "shizukuPersistHint": "Shizuku сохраняет канал в настройках точки доступа — он останется после перезагрузки.",
-    "errorSnackbar": "Ошибка: {errorMessage}",
-    "@errorSnackbar": { "placeholders": { "errorMessage": { "type": "String" } } },
-
-    "quickSelectLabel": "Быстрый выбор:",
-    "quickSelectChipLabel": "{bandName}: {frequency} МГц",
-    "@quickSelectChipLabel": { "placeholders": { "bandName": { "type": "String" }, "frequency": { "type": "int" } } },
-
-    "channelNotFoundSnackbar": "Канал {frequency} МГц отсутствует в списке. Включите «Показать все каналы».",
-    "@channelNotFoundSnackbar": { "placeholders": { "frequency": { "type": "int" } } },
-    "applyFailedButNoErrorSnackbar": "Команда не выполнилась и не сообщила причину.",
-
-    "accessModeShizuku": "Shizuku",
-    "accessModeRoot": "Root",
-    "settingsTitle": "Настройки",
-    "settingsAccessSection": "Способ доступа",
-    "settingsChannelSection": "Канал точки доступа",
-    "settingsLanguageSection": "Язык",
-    "settingsResetChannel": "Вернуть автоматический выбор",
-    "resetChannelDone": "Канал снова выбирает устройство",
-    "errorNeedsConnectionTitle": "Нет подключения к Shizuku",
-    "errorNeedsRootTitle": "Нужны root-права",
-    "connectButton": "Подключить",
-    "requestRootButton": "Запросить root",
-    "checkAgainButton": "Проверить снова",
-    "accessBackendShizuku": "Shizuku",
-    "accessBackendRoot": "Root",
-    "activeAccessBackend": "Доступ: {backend}",
-    "@activeAccessBackend": { "placeholders": { "backend": { "type": "String" } } },
-
-    "commandErrorGeneric": "Не удалось выполнить системную команду.",
-    "commandErrorTimeout": "Система не ответила вовремя.",
-    "commandErrorPermissionDenied": "Система запретила выполнение команды.",
-    "commandErrorNoPrivilegedAccess": "Нет доступа к системным командам. Запустите Shizuku или выдайте приложению root-права.",
-    "commandErrorRootUnavailable": "Выдайте приложению root-права в KernelSU или Magisk.",
-    "commandErrorShizukuNotInstalled": "Shizuku не установлен. Установите и запустите его.",
-    "commandErrorShizukuNotRunning": "Служба Shizuku не запущена. Запустите её и повторите.",
-    "commandErrorShizukuPermissionDenied": "Приложению нужно разрешение Shizuku.",
-    "commandErrorShizukuUnsupported": "Версия Shizuku не поддерживается. Обновите Shizuku.",
-    "commandErrorShizukuServiceUnavailable": "Не удалось подключиться к службе Shizuku. Перезапустите её и повторите.",
-    "commandErrorIwNotFound": "Утилита «iw» недоступна на устройстве.",
-    "commandErrorCmdWifiNotFound": "Команда «cmd wifi» не поддерживается на устройстве.",
-    "commandErrorInvalidFrequency": "Частота {frequency} МГц недоступна для этого устройства.",
-    "@commandErrorInvalidFrequency": { "placeholders": { "frequency": { "type": "int" } } },
-    "commandErrorNoResult": "Системная команда не вернула результат.",
-    "commandErrorBadResult": "Система вернула пустой список каналов.",
-    "commandErrorChannelListUnavailable": "Не удалось получить список каналов ({reason}).",
-    "@commandErrorChannelListUnavailable": { "placeholders": { "reason": { "type": "String" } } },
-    "commandErrorCommandNeedsRoot": "Android 12+ разрешает эту команду только с root. Запустите Shizuku через root или выберите режим Root.",
-    "commandErrorChannelNotStored": "Не удалось сохранить канал: {reason}.",
-    "@commandErrorChannelNotStored": { "placeholders": { "reason": { "type": "String" } } },
-    "storeReasonRejected": "система отклонила новую конфигурацию точки доступа",
-    "storeReasonUnavailable": "система не вернула текущие настройки точки доступа",
-    "storeReasonUnsupportedAndroid": "для сохранения канала нужен Android 11 или новее",
-    "storeReasonUnknown": "причина неизвестна",
-    "applyUntilRebootAction": "До перезагрузки",
-
-    "channelSourceLabel": "Список каналов: {source}",
-    "@channelSourceLabel": { "placeholders": { "source": { "type": "String" } } },
-    "channelSourceIw": "iw",
-    "channelSourceSystem": "система",
-    "channelSourceSoftApCapability": "dumpsys",
-    "channelSourceStandard": "стандартный",
-    "channelListStandardWarning": "Эта версия Android не сообщает каналы устройства. Показан стандартный список — часть каналов точка доступа может не поддержать.",
-    "currentChannelLabel": "Текущий канал: {channelNumber} ({frequency} МГц)",
-    "@currentChannelLabel": { "placeholders": { "channelNumber": { "type": "int" }, "frequency": { "type": "int" } } },
-    "currentChannelAuto": "Текущий канал: авто",
-    "refreshTooltip": "Обновить"
+  "@@locale": "ru",
+  "appName": "Настройка канала",
+  "errorOccurred": "Произошла ошибка",
+  "tryAgain": "Повторить",
+  "band2_4GHz": "2.4 ГГц",
+  "band5GHz": "5 ГГц",
+  "selectChannelHint": "Выберите канал",
+  "availableChannelsLabel": "Доступные каналы",
+  "channelDropdownItem": "Канал {channelNumber} ({frequency} МГц)",
+  "@channelDropdownItem": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "showAllChannelsTitle": "Показать все каналы",
+  "showAllChannelsSubtitle": "Включая DFS и отключённые",
+  "applyButton": "Применить",
+  "applyingButton": "Применение…",
+  "applySuccessPersistent": "Канал {channelNumber} ({frequency} МГц) сохранён и будет использоваться после перезагрузки.",
+  "@applySuccessPersistent": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "applySuccessSession": "Канал {channelNumber} ({frequency} МГц) применён до перезагрузки.",
+  "@applySuccessSession": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "applyFormatPersist": "Сохранять канал после перезагрузки",
+  "shizukuPersistHint": "Shizuku сохраняет канал в настройках точки доступа — он останется после перезагрузки.",
+  "errorSnackbar": "Ошибка: {errorMessage}",
+  "@errorSnackbar": {
+    "placeholders": {
+      "errorMessage": {
+        "type": "String"
+      }
+    }
+  },
+  "quickSelectLabel": "Быстрый выбор:",
+  "quickSelectChipLabel": "{bandName}: {frequency} МГц",
+  "@quickSelectChipLabel": {
+    "placeholders": {
+      "bandName": {
+        "type": "String"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "channelNotFoundSnackbar": "Канал {frequency} МГц отсутствует в списке. Включите «Показать все каналы».",
+  "@channelNotFoundSnackbar": {
+    "placeholders": {
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "applyFailedButNoErrorSnackbar": "Команда не выполнилась и не сообщила причину.",
+  "accessModeShizuku": "Shizuku",
+  "accessModeRoot": "Root",
+  "settingsTitle": "Настройки",
+  "settingsAccessSection": "Способ доступа",
+  "settingsChannelSection": "Канал точки доступа",
+  "settingsLanguageSection": "Язык",
+  "settingsResetChannel": "Вернуть автоматический выбор",
+  "resetChannelDone": "Канал снова выбирает устройство",
+  "errorNeedsConnectionTitle": "Нет подключения к Shizuku",
+  "errorNeedsRootTitle": "Нужны root-права",
+  "connectButton": "Подключить",
+  "requestRootButton": "Запросить root",
+  "checkAgainButton": "Проверить снова",
+  "accessBackendShizuku": "Shizuku",
+  "accessBackendRoot": "Root",
+  "activeAccessBackend": "Доступ: {backend}",
+  "@activeAccessBackend": {
+    "placeholders": {
+      "backend": {
+        "type": "String"
+      }
+    }
+  },
+  "commandErrorGeneric": "Не удалось выполнить системную команду.",
+  "commandErrorTimeout": "Система не ответила вовремя.",
+  "commandErrorPermissionDenied": "Система запретила выполнение команды.",
+  "commandErrorNoPrivilegedAccess": "Нет доступа к системным командам. Запустите Shizuku или выдайте приложению root-права.",
+  "commandErrorRootUnavailable": "Выдайте приложению root-права в KernelSU или Magisk.",
+  "commandErrorShizukuNotInstalled": "Shizuku не установлен. Установите и запустите его.",
+  "commandErrorShizukuNotRunning": "Служба Shizuku не запущена. Запустите её и повторите.",
+  "commandErrorShizukuPermissionDenied": "Приложению нужно разрешение Shizuku.",
+  "commandErrorShizukuUnsupported": "Версия Shizuku не поддерживается. Обновите Shizuku.",
+  "commandErrorShizukuServiceUnavailable": "Не удалось подключиться к службе Shizuku. Перезапустите её и повторите.",
+  "commandErrorIwNotFound": "Утилита «iw» недоступна на устройстве.",
+  "commandErrorCmdWifiNotFound": "Команда «cmd wifi» не поддерживается на устройстве.",
+  "commandErrorInvalidFrequency": "Частота {frequency} МГц недоступна для этого устройства.",
+  "@commandErrorInvalidFrequency": {
+    "placeholders": {
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "commandErrorNoResult": "Системная команда не вернула результат.",
+  "commandErrorBadResult": "Система вернула пустой список каналов.",
+  "commandErrorChannelListUnavailable": "Не удалось получить список каналов ({reason}).",
+  "@commandErrorChannelListUnavailable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "commandErrorCommandNeedsRoot": "Android 12+ разрешает эту команду только с root. Запустите Shizuku через root или выберите режим Root.",
+  "commandErrorChannelNotStored": "Не удалось сохранить канал: {reason}.",
+  "@commandErrorChannelNotStored": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "storeReasonRejected": "система отклонила новую конфигурацию точки доступа",
+  "storeReasonUnavailable": "система не вернула текущие настройки точки доступа",
+  "storeReasonUnsupportedAndroid": "для сохранения канала нужен Android 11 или новее",
+  "storeReasonUnknown": "причина неизвестна",
+  "applyUntilRebootAction": "До перезагрузки",
+  "channelSourceLabel": "Список каналов: {source}",
+  "@channelSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "channelSourceIw": "iw",
+  "channelSourceSystem": "система",
+  "channelSourceSoftApCapability": "dumpsys",
+  "channelSourceStandard": "стандартный",
+  "channelListStandardWarning": "Эта версия Android не сообщает каналы устройства. Показан стандартный список — часть каналов точка доступа может не поддержать.",
+  "currentChannelLabel": "Текущий канал: {channelNumber} ({frequency} МГц)",
+  "@currentChannelLabel": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "currentChannelAuto": "Текущий канал: авто",
+  "refreshTooltip": "Обновить",
+  "chinaMode": "Фильтр каналов материкового Китая",
+  "chinaModeHint": "Только каналы, подтверждённые системой. 36–64 в помещениях; DFS должен работать.",
+  "noConfirmedChannels": "Нет подтверждённых каналов.",
+  "storedUnknown": "Сохранённый канал недоступен",
+  "storedPrefix": "Сохранённый канал",
+  "autoValue": "Авто",
+  "runtimePrefix": "Рабочий канал (система)",
+  "runtimeUnknown": "Рабочая частота не обнаружена: точка доступа выключена или данные недоступны.",
+  "runtimeMatch": "Рабочий канал совпадает",
+  "runtimeMismatch": "Рабочий канал не совпадает",
+  "storedUnverified": "Настройка сохранена, рабочий канал не проверен.",
+  "verify": "Проверить рабочий канал",
+  "checking": "Проверка…",
+  "verifyHint": "Перезапустите точку доступа и проверьте канал. При сбое восстановите автоматический выбор."
 }

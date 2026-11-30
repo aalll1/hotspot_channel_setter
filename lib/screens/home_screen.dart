@@ -30,6 +30,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   int _selectedBand = 1;
   bool _showAllChannels = false;
+  bool _chinaOnly = true;
+  bool _isRefreshing = false;
+  static const _china5 = [36, 40, 44, 48, 52, 56, 60, 64, 149, 153, 157, 161, 165];
   Map<int, List<WiFiChannel>> _allChannels = {};
   List<WiFiChannel> _visibleChannels = [];
   WiFiChannel? _selectedChannel;
@@ -63,10 +66,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   /// Re-reads the channel stored in the hotspot settings.
   Future<void> _refreshCurrentChannel() async {
-    final softApState = await _commandService.getSoftApState();
-    if (!mounted) return;
-
-    setState(() => _softApState = softApState);
+    if (_isApplying || _isRefreshing || _isLoading || !mounted) return;
+    setState(() => _isRefreshing = true);
+    try {
+      final state = await _commandService.getSoftApState();
+      if (mounted) setState(() => _softApState = state);
+    } finally {
+      if (mounted) setState(() => _isRefreshing = false);
+    }
   }
 
   Future<void> _initializeScreen() async {
@@ -201,9 +208,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   void _updateVisibleChannels() {
     List<WiFiChannel> channelsForBand = _allChannels[_selectedBand] ?? [];
-    _visibleChannels = _showAllChannels
-        ? channelsForBand
-        : channelsForBand.where((c) => c.isAllowedByDefault).toList();
+    if (_chinaOnly) {
+      final confirmed = _channelListSource == ChannelListSource.system ||
+          _channelListSource == ChannelListSource.softApCapability;
+      _visibleChannels = !confirmed ? [] : channelsForBand.where((c) =>
+          !c.isDisabled && (_selectedBand == 1
+              ? c.channelNumber >= 1 && c.channelNumber <= 13
+              : _china5.contains(c.channelNumber))).toList();
+    } else {
+      _visibleChannels = _showAllChannels
+          ? channelsForBand
+          : channelsForBand.where((c) => c.isAllowedByDefault).toList();
+    }
 
     _selectedChannel = null;
 
@@ -239,7 +255,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _applyChannel() async {
-    if (_selectedChannel == null || _isApplying) return;
+    if (_selectedChannel == null || _isApplying || _isRefreshing) return;
 
     setState(() => _isApplying = true);
     final S = AppLocalizations.of(context)!;
@@ -264,17 +280,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              persistent
-                  ? S.applySuccessPersistent(
-                      _selectedChannel!.channelNumber,
-                      _selectedChannel!.frequency,
-                    )
-                  : S.applySuccessSession(
-                      _selectedChannel!.channelNumber,
-                      _selectedChannel!.frequency,
-                    ),
+              _verificationLabel(S),
             ),
-            backgroundColor: Colors.green.shade700,
+            backgroundColor: _softApState?.runtimeFrequencies.contains(_selectedChannel!.frequency) == true
+                ? Colors.green.shade700 : Colors.orange.shade800,
           ),
         );
       } else if (!success && mounted) {
@@ -413,10 +422,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   String _currentChannelLabel(AppLocalizations S) {
-    final channelNumber = _softApState?.channelNumber;
-    if (channelNumber == null) return S.currentChannelAuto;
+    final state = _softApState;
+    if (state == null || !state.storedAvailable) return S.storedUnknown;
+    final frequency = state.frequency;
+    return '${S.storedPrefix}: ${frequency == null ? S.autoValue : _formatFrequency(frequency)}';
+  }
 
-    return S.currentChannelLabel(channelNumber, _softApState?.frequency ?? 0);
+  String _formatFrequency(int f) {
+    final channel = f == 2484 ? 14 : f < 2500 ? (f - 2407) ~/ 5 :
+        f >= 5955 ? (f - 5950) ~/ 5 : (f - 5000) ~/ 5;
+    return '$channel ($f MHz)';
+  }
+
+  String _verificationLabel(AppLocalizations S) {
+    final target = _selectedChannel?.frequency;
+    final frequencies = _softApState?.runtimeFrequencies ?? const <int>[];
+    if (frequencies.isEmpty) {
+      return target != null && _softApState?.frequency == target
+          ? S.storedUnverified : S.runtimeUnknown;
+    }
+    if (target == null) return S.selectChannelHint;
+    return frequencies.contains(target) ? S.runtimeMatch : S.runtimeMismatch;
   }
 
   String _storeReason(AppLocalizations S, Object? raw) {
@@ -457,7 +483,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           IconButton(
             tooltip: S.settingsTitle,
             icon: const Icon(Icons.settings_outlined),
-            onPressed: _openSettings,
+            onPressed: _isApplying || _isRefreshing ? null : _openSettings,
           ),
         ],
       ),
@@ -517,6 +543,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Expanded(child: ListView(children: [
           if (_activeBackend != null) ...[
             Wrap(
               spacing: 8,
@@ -549,7 +576,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   tooltip: S.refreshTooltip,
                   icon: const Icon(Icons.refresh, size: 18),
                   visualDensity: VisualDensity.compact,
-                  onPressed: _refreshCurrentChannel,
+                  onPressed: _isApplying || _isRefreshing ? null : _refreshCurrentChannel,
                 ),
               ],
             ),
@@ -569,7 +596,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
             ],
             selected: {_selectedBand},
-            onSelectionChanged: (Set<int> newSelection) =>
+            onSelectionChanged: _isApplying || _isRefreshing ? null : (Set<int> newSelection) =>
                 _onBandChanged(newSelection.first),
           ),
           const SizedBox(height: 20),
@@ -611,7 +638,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               );
             }).toList(),
-            onChanged: (channel) => setState(() => _selectedChannel = channel),
+            onChanged: _isApplying || _isRefreshing ? null : (channel) => setState(() => _selectedChannel = channel),
 
             buttonStyleData: const ButtonStyleData(
               height: 44,
@@ -629,20 +656,42 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           _buildSavedChannelBadges(S),
 
           SwitchListTile(
+            title: Text(S.chinaMode),
+            subtitle: Text(S.chinaModeHint),
+            value: _chinaOnly,
+            onChanged: _isApplying || _isRefreshing ? null : (value) => setState(() {
+              _chinaOnly = value;
+              _showAllChannels = false;
+              _updateVisibleChannels();
+            }),
+          ),
+          if (_chinaOnly && _visibleChannels.isEmpty) Text(S.noConfirmedChannels),
+          if (!_chinaOnly)
+          SwitchListTile(
             title: Text(S.showAllChannelsTitle),
             subtitle: Text(S.showAllChannelsSubtitle),
             value: _showAllChannels,
-            onChanged: _onShowAllChannelsChanged,
+            onChanged: _isApplying || _isRefreshing ? null : _onShowAllChannelsChanged,
           ),
           if (_canChooseApplyFormat)
             SwitchListTile(
               title: Text(S.applyFormatPersist),
               value: _persistChannel,
-              onChanged: _togglePersistChannel,
+              onChanged: _isApplying || _isRefreshing ? null : _togglePersistChannel,
             ),
-          const Spacer(),
+          const SizedBox(height: 12),
+          Text('${S.runtimePrefix}: ${(_softApState?.runtimeFrequencies ?? const <int>[]).map(_formatFrequency).join(', ')}'),
+          Text(_verificationLabel(S)),
+          OutlinedButton.icon(
+            onPressed: _isApplying || _isRefreshing ? null : _refreshCurrentChannel,
+            icon: const Icon(Icons.fact_check_outlined),
+            label: Text(_isRefreshing ? S.checking : S.verify),
+          ),
+          Text(S.verifyHint, style: Theme.of(context).textTheme.bodySmall),
+          ])),
+          const SizedBox(height: 8),
           ElevatedButton.icon(
-            onPressed: _selectedChannel == null || _isApplying
+            onPressed: _selectedChannel == null || _isApplying || _isRefreshing
                 ? null
                 : _applyChannel,
             icon: _isApplying
@@ -693,7 +742,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       _savedChannelFreqBand1!,
                     ),
                   ),
-                  onPressed: () => _selectSavedChannel(_savedChannelFreqBand1!),
+                  onPressed: _isApplying || _isRefreshing ? null : () => _selectSavedChannel(_savedChannelFreqBand1!),
                 ),
               if (_savedChannelFreqBand2 != null)
                 ActionChip(
@@ -701,7 +750,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   label: Text(
                     S.quickSelectChipLabel(S.band5GHz, _savedChannelFreqBand2!),
                   ),
-                  onPressed: () => _selectSavedChannel(_savedChannelFreqBand2!),
+                  onPressed: _isApplying || _isRefreshing ? null : () => _selectSavedChannel(_savedChannelFreqBand2!),
                 ),
             ],
           ),

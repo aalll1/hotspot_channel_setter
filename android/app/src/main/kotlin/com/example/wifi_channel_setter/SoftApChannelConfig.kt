@@ -25,11 +25,59 @@ object SoftApChannelConfig {
 
     /** Channel of the stored configuration, in the same form the framework dump uses. */
     fun describeStored(): String {
-        val stored = storedChannels().firstOrNull { it.second != 0 }
-            ?: return "Channels = {1=0}"
-
-        return "Channels = {${stored.first}=${stored.second}}"
+        val channels = storedChannels()
+        val config = if (channels.isEmpty()) "Stored configuration unavailable"
+            else "Channels = {" + channels.joinToString(",") { "${it.first}=${it.second}" } + "}"
+        return config + "\nRuntime frequencies = " + readRuntimeFrequencies().joinToString(",")
     }
+
+    // Parse only the current, active tethered SoftApManager; no historical scan data.
+    private fun readRuntimeFrequencies(): List<Int> = runCatching {
+        val process = ProcessBuilder("/system/bin/dumpsys", "-t", "5", "wifi")
+            .redirectErrorStream(true).start()
+        try {
+            var manager = false
+            var started = false
+            var up = false
+            var tethered = false
+            val frequencies = mutableSetOf<Int>()
+            val pattern = Regex("""\bfrequency\s*=\s*(\d+)""")
+            process.inputStream.bufferedReader().useLines { lines ->
+                lines.forEach { raw ->
+                    val line = raw.trim()
+                    when {
+                        line.startsWith("Dump of ") -> {
+                            manager = line.startsWith("Dump of SoftApManager")
+                            started = false
+                            up = false
+                            tethered = false
+                        }
+                        manager && line.startsWith("current StateMachine mode:") ->
+                            started = line.substringAfter(':').trim() == "StartedState"
+                        manager && line.startsWith("mIfaceIsUp:") ->
+                            up = line.substringAfter(':').trim() == "true"
+                        manager && (line.contains("ModeConfiguration.targetMode:") ||
+                            line.startsWith("mApConfig.targetMode:")) ->
+                            tethered = line.substringAfter(':').trim() == "1"
+                        manager && (line.startsWith("mCurrentSoftApInfoMap ") ||
+                            line.startsWith("mCurrentSoftApInfoMap:") ||
+                            line.startsWith("mCurrentSoftApInfo ")) -> {
+                            if (started && up && tethered) {
+                                pattern.findAll(line).forEach { match ->
+                                    val f = match.groupValues[1].toIntOrNull()
+                                    if (f != null && f in 2412..7125) frequencies.add(f)
+                                }
+                            }
+                            manager = false
+                        }
+                    }
+                }
+            }
+            if (process.waitFor() == 0) frequencies.sorted() else emptyList()
+        } finally {
+            process.destroy()
+        }
+    }.getOrDefault(emptyList())
 
     fun apply(frequency: Int, fallbackPackageName: String? = null): String {
         val service = wifiService()
@@ -87,9 +135,11 @@ object SoftApChannelConfig {
     private fun awaitStoredChannel(channel: Int) {
         val deadline = SystemClock.elapsedRealtime() + STORE_SETTLE_TIMEOUT_MILLIS
         while (SystemClock.elapsedRealtime() < deadline) {
-            if (storedChannelNumber() == channel) return
+            val channels = storedChannels()
+            if (channels.isNotEmpty() && (channels.firstOrNull { it.second != 0 }?.second ?: 0) == channel) return
             Thread.sleep(STORE_SETTLE_POLL_MILLIS)
         }
+        error("The system did not confirm the stored SoftAP configuration")
     }
 
     private fun storedChannelNumber(): Int =

@@ -2,7 +2,7 @@ name: wifi_channel_setter
 description: "Sets the Wi-Fi hotspot (SoftAP) channel on Android, with Shizuku or root."
 publish_to: 'none' 
 
-version: 1.1.1+14
+version: 1.1.1+15
 
 environment:
   sdk: ^3.9.2

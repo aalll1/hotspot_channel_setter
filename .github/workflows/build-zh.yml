@@ -19,14 +19,16 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.50.1'
       - name: Build ARM64 APK
         run: |
           flutter --version
           flutter pub get
           flutter gen-l10n
+          flutter test test/channel_sources_test.dart test/runtime_state_test.dart
           flutter build apk --release --target-platform android-arm64
           mkdir -p out
-          cp build/app/outputs/flutter-apk/app-release.apk out/hotspot-channel-setter-1.1.1-zh-arm64.apk
+          cp build/app/outputs/flutter-apk/app-release.apk out/hotspot-channel-setter-1.1.1-zh2-arm64.apk
           cd out
           sha256sum *.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
