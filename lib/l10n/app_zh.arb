@@ -1,0 +1,171 @@
+{
+  "@@locale": "zh",
+  "appName": "热点信道设置器",
+  "errorOccurred": "发生错误",
+  "tryAgain": "重试",
+  "band2_4GHz": "2.4 GHz",
+  "band5GHz": "5 GHz",
+  "selectChannelHint": "请选择信道",
+  "availableChannelsLabel": "可用信道",
+  "channelDropdownItem": "信道 {channelNumber}（{frequency} MHz）",
+  "@channelDropdownItem": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "showAllChannelsTitle": "显示全部信道",
+  "showAllChannelsSubtitle": "包含 DFS 和已禁用的信道",
+  "applyButton": "应用",
+  "applyingButton": "正在应用…",
+  "applySuccessPersistent": "已保存信道 {channelNumber}（{frequency} MHz），重启后仍会使用。",
+  "@applySuccessPersistent": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "applySuccessSession": "已应用信道 {channelNumber}（{frequency} MHz），重启后失效。",
+  "@applySuccessSession": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "applyFormatPersist": "重启后保留信道设置",
+  "shizukuPersistHint": "Shizuku 会将信道保存到系统热点设置中，重启后仍然有效。",
+  "errorSnackbar": "错误：{errorMessage}",
+  "@errorSnackbar": {
+    "placeholders": {
+      "errorMessage": {
+        "type": "String"
+      }
+    }
+  },
+  "quickSelectLabel": "快速选择：",
+  "quickSelectChipLabel": "{bandName}：{frequency} MHz",
+  "@quickSelectChipLabel": {
+    "placeholders": {
+      "bandName": {
+        "type": "String"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "channelNotFoundSnackbar": "列表中没有 {frequency} MHz 信道，请开启“显示全部信道”。",
+  "@channelNotFoundSnackbar": {
+    "placeholders": {
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "applyFailedButNoErrorSnackbar": "系统命令执行失败，未返回具体原因。",
+  "accessModeShizuku": "Shizuku",
+  "accessModeRoot": "Root",
+  "settingsTitle": "设置",
+  "settingsAccessSection": "授权方式",
+  "settingsChannelSection": "热点信道",
+  "settingsLanguageSection": "语言",
+  "settingsResetChannel": "恢复自动选择信道",
+  "resetChannelDone": "已恢复由设备自动选择信道",
+  "errorNeedsConnectionTitle": "未连接 Shizuku",
+  "errorNeedsRootTitle": "需要 Root 权限",
+  "connectButton": "连接",
+  "requestRootButton": "申请 Root 权限",
+  "checkAgainButton": "重新检查",
+  "accessBackendShizuku": "Shizuku",
+  "accessBackendRoot": "Root",
+  "activeAccessBackend": "授权方式：{backend}",
+  "@activeAccessBackend": {
+    "placeholders": {
+      "backend": {
+        "type": "String"
+      }
+    }
+  },
+  "commandErrorGeneric": "无法执行系统命令。",
+  "commandErrorTimeout": "系统响应超时。",
+  "commandErrorPermissionDenied": "系统拒绝执行此命令。",
+  "commandErrorNoPrivilegedAccess": "无法执行系统命令。请启动 Shizuku 或授予应用 Root 权限。",
+  "commandErrorRootUnavailable": "请在 KernelSU 或 Magisk 中授予此应用 Root 权限。",
+  "commandErrorShizukuNotInstalled": "未安装 Shizuku，请安装并启动。",
+  "commandErrorShizukuNotRunning": "Shizuku 服务未运行，请启动后重试。",
+  "commandErrorShizukuPermissionDenied": "此应用需要 Shizuku 授权。",
+  "commandErrorShizukuUnsupported": "不支持当前 Shizuku 版本，请更新。",
+  "commandErrorShizukuServiceUnavailable": "无法连接 Shizuku 服务，请重启该服务后重试。",
+  "commandErrorIwNotFound": "此设备没有可用的 iw 工具。",
+  "commandErrorCmdWifiNotFound": "此设备不支持 cmd wifi 命令。",
+  "commandErrorInvalidFrequency": "此设备不支持 {frequency} MHz 频率。",
+  "@commandErrorInvalidFrequency": {
+    "placeholders": {
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "commandErrorNoResult": "系统命令未返回结果。",
+  "commandErrorBadResult": "系统返回了空信道列表。",
+  "commandErrorChannelListUnavailable": "无法读取信道列表（{reason}）。",
+  "@commandErrorChannelListUnavailable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "commandErrorCommandNeedsRoot": "Android 12 及以上仅允许 Root 执行此命令。请通过 Root 启动 Shizuku，或切换至 Root 模式。",
+  "commandErrorChannelNotStored": "无法保存信道：{reason}。",
+  "@commandErrorChannelNotStored": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "storeReasonRejected": "系统拒绝新的热点配置",
+  "storeReasonUnavailable": "系统未返回热点设置",
+  "storeReasonUnsupportedAndroid": "保存信道需要 Android 11 或更高版本",
+  "storeReasonUnknown": "未知原因",
+  "applyUntilRebootAction": "仅本次开机有效",
+  "channelSourceLabel": "信道列表来源：{source}",
+  "@channelSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "channelSourceIw": "iw",
+  "channelSourceSystem": "系统",
+  "channelSourceSoftApCapability": "dumpsys",
+  "channelSourceStandard": "标准信道列表",
+  "channelListStandardWarning": "此 Android 版本无法报告设备支持的信道。当前显示的是标准信道列表，设备不一定支持其中的每个信道。",
+  "currentChannelLabel": "当前信道：{channelNumber}（{frequency} MHz）",
+  "@currentChannelLabel": {
+    "placeholders": {
+      "channelNumber": {
+        "type": "int"
+      },
+      "frequency": {
+        "type": "int"
+      }
+    }
+  },
+  "currentChannelAuto": "当前信道：自动",
+  "refreshTooltip": "刷新"
+}
